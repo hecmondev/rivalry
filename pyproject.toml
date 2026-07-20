@@ -5,5 +5,13 @@ description = "It's a monolith application including the api and the web app on 
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
+    "alembic>=1.18.5",
+    "asyncpg>=0.31.0",
     "fastapi[standard]>=0.139.0",
+    "jinja2>=3.1.6",
+    "pydantic-settings>=2.14.2",
+    "sqlalchemy>=2.0.51",
 ]
+
+[tool.fastapi]             
+entrypoint = "app.main:app"
