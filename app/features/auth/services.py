@@ -12,10 +12,12 @@ class UserService:
         return [UserModel.model_validate(user) for user in users.scalars().all()]
 
     async def add_user(self, user_model: UserModel) -> UserModel:
+        breakpoint()
         new_user = User(**user_model.model_dump())
         new_user.created_by = logged_user_id()
 
         session = Session()
+        print('NEW USER TO BE CREATED -->', new_user)
         session.add(new_user)
         await session.commit()
         # refresh the user in memory before return it

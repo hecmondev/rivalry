@@ -1,5 +1,4 @@
 from app.core.database import Base
-from app.core.mixins import BinnacleMixin
 from sqlalchemy import (
     Boolean,
     ForeignKey,
@@ -10,7 +9,7 @@ from sqlalchemy import (
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 
-class User(Base, BinnacleMixin):
+class User(Base):
     __tablename__ = 'user'
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
@@ -26,7 +25,7 @@ class User(Base, BinnacleMixin):
     roles: Mapped[list['Profile']] = relationship()
 
 
-class Role(Base, BinnacleMixin):
+class Role(Base):
     __tablename__ = 'role'
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
@@ -35,7 +34,7 @@ class Role(Base, BinnacleMixin):
     owner: Mapped[bool] = mapped_column(Boolean, server_default=text('false'))
 
 
-class Profile(Base, BinnacleMixin):
+class Profile(Base):
     __tablename__ = 'profile'
 
     user_id: Mapped[int] = mapped_column(ForeignKey('user.id'), primary_key=True)

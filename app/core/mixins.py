@@ -1,8 +1,10 @@
+from dataclasses import dataclass
 from datetime import datetime
 from sqlalchemy import DateTime, Integer, func
 from sqlalchemy.orm import Mapped, mapped_column
 
 
+@dataclass
 class BinnacleMixin:
     created_by: Mapped[int] = mapped_column(Integer)
     updated_by: Mapped[int] = mapped_column(Integer, nullable=True)

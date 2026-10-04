@@ -443,6 +443,18 @@ email = [
 ]
 
 [[package]]
+name = "pydantic-async-validation"
+version = "0.5.1"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "pydantic" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/71/49/abd788443d37ec4c656c9c281cb27444b29735286a7b8c547e567c650482/pydantic_async_validation-0.5.1.tar.gz", hash = "sha256:8e958464cdc95b50444f8bda913715600e0f9b739d1f3301433b6b0e2972c83f", size = 8851, upload-time = "2026-06-26T18:54:17.312Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/18/7a/b53bea0efa7f3659285cca32b0bc92d68a54029b7a3b06be01529e1c0221/pydantic_async_validation-0.5.1-py3-none-any.whl", hash = "sha256:187a48568151fdb119abb2209d1a43b501a69d13e8d806db53d1e1c264d83647", size = 11871, upload-time = "2026-06-26T18:54:16.353Z" },
+]
+
+[[package]]
 name = "pydantic-core"
 version = "2.46.4"
 source = { registry = "https://pypi.org/simple" }
@@ -637,6 +649,7 @@ dependencies = [
     { name = "asyncpg" },
     { name = "fastapi", extra = ["standard"] },
     { name = "jinja2" },
+    { name = "pydantic-async-validation" },
     { name = "pydantic-settings" },
     { name = "sqlalchemy" },
 ]
@@ -647,6 +660,7 @@ requires-dist = [
     { name = "asyncpg", specifier = ">=0.31.0" },
     { name = "fastapi", extras = ["standard"], specifier = ">=0.139.0" },
     { name = "jinja2", specifier = ">=3.1.6" },
+    { name = "pydantic-async-validation", specifier = ">=0.5.1" },
     { name = "pydantic-settings", specifier = ">=2.14.2" },
     { name = "sqlalchemy", specifier = ">=2.0.51" },
 ]
